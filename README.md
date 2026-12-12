@@ -19,22 +19,6 @@
 |-------------------------------------------|---|
 | ![Tambah Barang](docs/tambah_barang.jpeg) | ![Ubah Barang](docs/ubah_barang.jpeg) |
 
-## Fitur
-
-- Registrasi dan login menggunakan username/email.
-- Crop dan pengelolaan foto profil.
-- Menampilkan data barang.
-- Tambah, ubah, dan hapus barang.
-- Data barang terdiri dari kode, nama, stok, dan harga.
-
-## Teknologi
-
-- Android Native
-- Java
-- Gradle
-- Android XML Layout
-- Database, session, dan password helper
-
 ## Anggota Kelompok
 
 - Mohammad Ikhwan Surasno — 241552018155851
