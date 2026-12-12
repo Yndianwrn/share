@@ -8,7 +8,13 @@ import android.database.sqlite.*;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     public DatabaseHelper(Context c) {
-        super(c, "db_authentication.db", null, 2);
+        super(c, "db_authentication.db", null, 3);
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
@@ -22,6 +28,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         "password_hash TEXT NOT NULL, " +
                         "photo TEXT)"
         );
+        createBarangTable(db);
     }
 
     @Override
@@ -29,6 +36,22 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE users ADD COLUMN photo TEXT");
         }
+        if (oldVersion < 3) {
+            createBarangTable(db);
+        }
+    }
+
+    private void createBarangTable(SQLiteDatabase db) {
+        db.execSQL(
+                "CREATE TABLE IF NOT EXISTS barang (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "user_id INTEGER NOT NULL, " +
+                        "kode TEXT NOT NULL, " +
+                        "nama TEXT NOT NULL, " +
+                        "stok INTEGER NOT NULL, " +
+                        "harga INTEGER NOT NULL, " +
+                        "FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE)"
+        );
     }
 
     private ContentValues values(String nama, String email, String username) {
@@ -121,5 +144,46 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         } catch (SQLiteConstraintException e) {
             return false;
         }
+    }
+
+    // CREATE: Menambahkan data barang baru ke tabel barang
+    public long tambahBarang(ContentValues values) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return db.insertOrThrow("barang", null, values);
+    }
+
+    // READ: Membaca seluruh barang milik user tertentu, terbaru di atas
+    public Cursor bacaBarang(long user_id) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(
+                "barang",
+                null,
+                "user_id=?",
+                new String[]{String.valueOf(user_id)},
+                null,
+                null,
+                "id DESC"
+        );
+    }
+
+    // UPDATE: Mengubah data barang spesifik dengan penguncian ganda (id & user_id)
+    public int ubahBarang(ContentValues values, long id, long user_id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return db.update(
+                "barang",
+                values,
+                "id=? AND user_id=?",
+                new String[]{String.valueOf(id), String.valueOf(user_id)}
+        );
+    }
+
+    // DELETE: Menghapus data barang spesifik milik user yang sedang login
+    public int hapusBarang(long id, long user_id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return db.delete(
+                "barang",
+                "id=? AND user_id=?",
+                new String[]{String.valueOf(id), String.valueOf(user_id)}
+        );
     }
 }

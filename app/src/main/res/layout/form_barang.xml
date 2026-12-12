@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FAF7FC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/form_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tambah Barang"
+            android:textSize="20sp"
+            android:textColor="#172033"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kode Barang"
+            android:textSize="14sp"
+            android:textColor="#172033"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <EditText
+            android:id="@+id/et_kode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:hint="Contoh: BR01"
+            android:textColor="#172033"
+            android:textColorHint="#64748B"
+            android:inputType="textCapCharacters"
+            android:singleLine="true"
+            android:textSize="15sp"
+            android:imeOptions="actionNext" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nama Barang"
+            android:textSize="14sp"
+            android:textColor="#172033"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp" />
+
+        <EditText
+            android:id="@+id/et_nama"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:hint="Contoh: Laptop"
+            android:textColor="#172033"
+            android:textColorHint="#64748B"
+            android:inputType="textCapWords"
+            android:singleLine="true"
+            android:textSize="15sp"
+            android:imeOptions="actionNext" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stok"
+            android:textSize="14sp"
+            android:textColor="#172033"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp" />
+
+        <EditText
+            android:id="@+id/et_stok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:hint="Contoh: 12"
+            android:textColor="#172033"
+            android:textColorHint="#64748B"
+            android:inputType="numberSigned"
+            android:singleLine="true"
+            android:textSize="15sp"
+            android:imeOptions="actionNext" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Harga (Rp)"
+            android:textSize="14sp"
+            android:textColor="#172033"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp" />
+
+        <EditText
+            android:id="@+id/et_harga"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:hint="Contoh: 20000000"
+            android:textColor="#172033"
+            android:textColorHint="#64748B"
+            android:inputType="numberSigned"
+            android:singleLine="true"
+            android:textSize="15sp"
+            android:imeOptions="actionDone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp">
+
+            <Button
+                android:id="@+id/btn_batal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_input"
+                android:backgroundTint="@null"
+                android:textColor="#6524A5"
+                android:textAllCaps="false"
+                android:text="Batal"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_simpan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_primary"
+                android:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="true"
+                android:text="SIMPAN"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

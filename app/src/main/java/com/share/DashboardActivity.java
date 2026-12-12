@@ -22,6 +22,11 @@ public class DashboardActivity extends BaseActivity {
             picking = b.getBoolean("picking");
         }
 
+        // Tombol kelola data barang
+        findViewById(R.id.menu_barang).setOnClickListener(
+                v -> go(BarangActivity.class, false)
+        );
+
         // Tombol edit profil
         findViewById(R.id.submit).setOnClickListener(
                 v -> go(EditProfileActivity.class, false)

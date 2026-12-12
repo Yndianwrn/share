@@ -1,24 +1,43 @@
-# Share - SharePreferenceSQLite
-Aplikasi Android sederhana untuk register, login, dan manajemen profil
-menggunakan SQLite (data user) dan SharedPreferences (session).
+
+## Preview
+
+### Akun & Profil
+
+| Crop Foto Profil | Register |
+|---|---|
+| ![Crop Foto Profil](docs/photo_profile.jpeg) | ![Register](docs/register.jpeg) |
+
+### Login & Inventory
+
+| Login | Data Barang |
+|---|---|
+| ![Login](docs/login.jpeg) | ![Data Barang](docs/data_barang.jpeg) |
+
+### CRUD Barang
+
+| Tambah Barang                             | Ubah Barang |
+|-------------------------------------------|---|
+| ![Tambah Barang](docs/tambah_barang.jpeg) | ![Ubah Barang](docs/ubah_barang.jpeg) |
 
 ## Fitur
-- Register dengan password ter-hash (PBKDF2)
-- Login dan session
-- Dashboard profil
-- Edit profil
-- Upload dan crop foto profil
 
-## Anggota Kelompok
-1. Mochamad Surya Dharma - 241552018155893
-2. Maria Denadia Elma Seran - 241552018155387
-3. MOHAMMAD IKHWAN SURASNO - 241552018155851
-4. Yandi Anuwarrahman - 241552018155417
+- Registrasi dan login menggunakan username/email.
+- Crop dan pengelolaan foto profil.
+- Menampilkan data barang.
+- Tambah, ubah, dan hapus barang.
+- Data barang terdiri dari kode, nama, stok, dan harga.
 
 ## Teknologi
-Java, Android Studio, SQLite, SharedPreferences
 
-## Cara Menjalankan
-1. Clone repo ini
-2. Buka di Android Studio
-3. Sync Gradle, lalu Run di emulator/HP
+- Android Native
+- Java
+- Gradle
+- Android XML Layout
+- Database, session, dan password helper
+
+## Anggota Kelompok
+
+- Mohammad Ikhwan Surasno — 241552018155851
+- Mochamad Surya Dharma — 241552018155893
+- Yandi Anuwarrahman — 241552018155417
+- Maria Denadia Elma Seran — 241552018155387

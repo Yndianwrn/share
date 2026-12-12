@@ -27,6 +27,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".BarangActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".EditProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
